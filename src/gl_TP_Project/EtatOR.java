@@ -1,0 +1,11 @@
+package gl_TP_Project;
+
+public enum EtatOR {
+	OUVERT, 
+	DIAGNOSTIQUE, 
+	DEVIS_EMIS, 
+	DEVIS_ACCEPTE, 
+	EN_ATTENTE_PIECES, 
+	PIECES_RESERVEES, 
+	ANNULE;
+}
