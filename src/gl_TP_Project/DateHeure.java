@@ -20,9 +20,14 @@ public class DateHeure {
         return String.format("%02d/%02d/%04d %02d:%02d", jour, mois, annee, heure, minute);
     }
     
+   
     public String afficherDate() {
     		return this.toString();
     	}
+    
+    public int calculerExpiration(DateHeure d1, DateHeure d2) {
+		return d2.jour - d1.jour;
+    }
     
     public void setDate(int jour, int mois, int annee) {
         this.jour = jour;
@@ -50,6 +55,5 @@ public class DateHeure {
     public int getMinute() { 
     		return minute; 
     	}
-
 
 }
