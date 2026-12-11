@@ -15,6 +15,14 @@ public class FicheDiagnostic {
 		this.auteur = auteur;
 	}
 	
+	public Boolean estComplete() {
+		if (this.etatVehicule != null  && this.rapportTravail != null && this.date != null && this.auteur != null) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
 	
 	public String getEtatVehicule() {
 		return this.etatVehicule;

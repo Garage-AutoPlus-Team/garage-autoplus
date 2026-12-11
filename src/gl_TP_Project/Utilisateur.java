@@ -14,8 +14,8 @@ public class Utilisateur {
 	}
 	
 	@Override
-	public String toString() {
-		return "Nom: " + this.nom + "\n" + "Identifiant: " + "\n" + "Role: " + this.role;
+	public String toString() { 
+		return "Nom: " + this.nom + "\n" + "Identifiant: " + this.identifiant + "\n" + "Role: " + this.role;
 	}
 	
 	public String afficherUtilisateur() {
