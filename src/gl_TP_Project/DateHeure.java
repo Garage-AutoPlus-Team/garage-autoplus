@@ -25,10 +25,16 @@ public class DateHeure {
     		return this.toString();
     	}
     
-    public int calculerExpiration(DateHeure d1, DateHeure d2) {
-		return d2.jour - d1.jour;
+ // date d'expiration = cette date + 10 jours
+    public DateHeure calculerExpiration() {
+    	java.time.LocalDate d = java.time.LocalDate.of(annee, mois, jour).plusDays(10);
+    	return new DateHeure(d.getDayOfMonth(), d.getMonthValue(), d.getYear(), heure, minute);
     }
-    
+
+    // vrai si cette date est après l'autre
+    public boolean estApres(DateHeure autre) {
+    	return (annee * 10000 + mois * 100 + jour) > (autre.annee * 10000 + autre.mois * 100 + autre.jour);
+    }
     public void setDate(int jour, int mois, int annee) {
         this.jour = jour;
         this.mois = mois;

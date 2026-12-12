@@ -21,7 +21,7 @@ public class OrdreReparation {
 		this.dateOuverture = date;
 	}
 	
-	public FicheDiagnostic remplirDiagnostic(String etatVehicule, String rapport, DateHeure date, Utilisateur auteur) {
+	public FicheDiagnostic remplirDiagnostic(String etatVehicule, String rapport,Utilisateur auteur, DateHeure date, ) {
 		ficheDiag = new FicheDiagnostic(etatVehicule, rapport, date, auteur);
 		return ficheDiag;
 	}
@@ -30,29 +30,52 @@ public class OrdreReparation {
 		if (ficheDiag != null && ficheDiag.estComplete()) {
 			if (this.etat.equals(EtatOR.OUVERT)) {
 				this.etat = EtatOR.DIAGNOSTIQUE;
-				this.devis.setStatut(StatutDevis.EMIS);
-			} else {
-				return;
+			} 
 			}
 		}	
-	}
 	
-	public void accepterDevis(DateHeure date) {
-		this.devis.accepter(date);
+	public void accepter(DateHeure date) {
+		if (this.devis.getStatut() == StatutDevis.EMIS) {
+			this.devis.accepter(date);
+			changerEtat(EtatOR.DEVIS_ACCEPTE);
+		}
 	}
-	
-	public void refuserDevis() {
-		if (this.etat == EtatOR.ANNULE) {
+
+	public void refuser() {
+		if (this.devis.getStatut() == StatutDevis.EMIS) {
 			this.devis.setStatut(StatutDevis.REFUSE);
+			changerEtat(EtatOR.DIAGNOSTIQUE);
 		}
 	}
 	
 	public void annuler(String motif) {
-		this.motifAnnulation = motif;
-		this.etat = EtatOR.ANNULE;
+		if (motif != null && !motif.isEmpty() && this.etat.permetAnnulation()) {
+			this.motifAnnulation = motif;
+			this.etat = EtatOR.ANNULE;
+		}
 	}
 	
 	public void changerEtat(EtatOR etat) {
-		this.etat = etat;
+		if (this.etat.peutPasserA(etat)) {
+			this.etat = etat;
+		}
+		
+	public EtatOR getEtat() {
+			return this.etat;
+		}
+
+	public Devis getDevis() {
+			return this.devis;
+		}	
+	
+	public void emettre(DateHeure date) {
+		if (this.etat == EtatOR.DIAGNOSTIQUE && this.devis.getStatut() == StatutDevis.EN_PREPARATION) {
+			this.devis.emettre(date);
+			changerEtat(EtatOR.DEVIS_EMIS);
+		}
 	}
-}
+		
+	}
+	
+
+	

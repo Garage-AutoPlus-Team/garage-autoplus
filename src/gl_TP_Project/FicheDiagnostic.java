@@ -15,6 +15,11 @@ public class FicheDiagnostic {
 		this.auteur = auteur;
 	}
 	
+	public void modifier(String etatVehicule, String rapport) {
+		this.etatVehicule = etatVehicule;
+		this.rapportTravail = rapport;
+	}
+	
 	public Boolean estComplete() {
 		if (this.etatVehicule != null  && this.rapportTravail != null && this.date != null && this.auteur != null) {
 			return true;
