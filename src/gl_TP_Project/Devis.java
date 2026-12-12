@@ -15,7 +15,6 @@ public class Devis {
 	
 	public void accepter(DateHeure date) {
 		this.statut = StatutDevis.ACCEPTE;
-		this.dateEmission = date;
 	}
 	
 	public void refuser() {
@@ -28,6 +27,20 @@ public class Devis {
 	
 	public void setStatut(StatutDevis statut) {
 		this.statut = statut;
+	}
+	
+	public void emettre(DateHeure dateEmission) {
+		this.dateEmission = dateEmission;
+		this.dateLimiteValidite = dateEmission.calculerExpiration();
+		this.statut = StatutDevis.EMIS;
+	}
+	
+	public boolean expirer(DateHeure date) {
+		if (this.statut == StatutDevis.EMIS && date.estApres(this.dateLimiteValidite)) {
+			this.statut = StatutDevis.EXPIRE;
+			return true;
+		}
+		return false;
 	}
 	
 }
