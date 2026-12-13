@@ -21,7 +21,7 @@ public class OrdreReparation {
 		this.dateOuverture = date;
 	}
 	
-	public FicheDiagnostic remplirDiagnostic(String etatVehicule, String rapport,Utilisateur auteur, DateHeure date, ) {
+	public FicheDiagnostic remplirDiagnostic(String etatVehicule, String rapport,Utilisateur auteur, DateHeure date) {
 		ficheDiag = new FicheDiagnostic(etatVehicule, rapport, date, auteur);
 		return ficheDiag;
 	}
@@ -59,6 +59,7 @@ public class OrdreReparation {
 		if (this.etat.peutPasserA(etat)) {
 			this.etat = etat;
 		}
+	}
 		
 	public EtatOR getEtat() {
 			return this.etat;
