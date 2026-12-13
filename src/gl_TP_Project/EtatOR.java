@@ -18,10 +18,6 @@ public enum EtatOR {
 		return this != ANNULE && this != EN_COURS;
 	}
 
-	public boolean permetChiffrage() {
-		return this == OUVERT || this == DIAGNOSTIQUE;
-	}
-
 	public boolean peutPasserA(EtatOR cible) {
 		if (this == ANNULE) {
 			return false;
